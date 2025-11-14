@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tetris Game - 10 Levels</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 TETRIS</h1>
+            <p class="subtitle">Susun balok dan raih skor tertinggi!</p>
+        </header>
+
+        <div class="game-wrapper">
+            <!-- Game Info Panel -->
+            <div class="info-panel left-panel">
+                <div class="info-box">
+                    <h3>Level</h3>
+                    <div class="value" id="level">1</div>
+                </div>
+                <div class="info-box">
+                    <h3>Skor</h3>
+                    <div class="value" id="score">0</div>
+                </div>
+                <div class="info-box">
+                    <h3>Baris</h3>
+                    <div class="value" id="lines">0</div>
+                </div>
+                <div class="info-box">
+                    <h3>High Score</h3>
+                    <div class="value" id="highScore">0</div>
+                </div>
+            </div>
+
+            <!-- Game Canvas -->
+            <div class="game-container">
+                <canvas id="tetris" width="300" height="600"></canvas>
+                <div id="gameOver" class="game-over hidden">
+                    <div class="game-over-content">
+                        <h2>GAME OVER!</h2>
+                        <p>Skor Akhir: <span id="finalScore">0</span></p>
+                        <p>Level: <span id="finalLevel">1</span></p>
+                        <button id="restartBtn" class="btn">Main Lagi</button>
+                    </div>
+                </div>
+                <div id="startScreen" class="start-screen">
+                    <div class="start-content">
+                        <h2>Selamat Datang!</h2>
+                        <p>Tekan tombol untuk memulai</p>
+                        <button id="startBtn" class="btn btn-start">Mulai Game</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Piece Panel -->
+            <div class="info-panel right-panel">
+                <div class="info-box">
+                    <h3>Berikutnya</h3>
+                    <canvas id="nextPiece" width="120" height="120"></canvas>
+                </div>
+                <div class="info-box controls-info">
+                    <h3>Kontrol</h3>
+                    <div class="controls-list">
+                        <p><kbd>←</kbd> <kbd>→</kbd> Gerak</p>
+                        <p><kbd>↓</kbd> Turun</p>
+                        <p><kbd>↑</kbd> Rotasi</p>
+                        <p><kbd>Space</kbd> Drop</p>
+                        <p><kbd>P</kbd> Pause</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Touch Controls for Mobile -->
+        <div class="touch-controls" id="touchControls">
+            <div class="touch-row">
+                <button class="touch-btn" id="rotateBtn">↻</button>
+            </div>
+            <div class="touch-row">
+                <button class="touch-btn" id="leftBtn">←</button>
+                <button class="touch-btn" id="downBtn">↓</button>
+                <button class="touch-btn" id="rightBtn">→</button>
+            </div>
+            <div class="touch-row">
+                <button class="touch-btn" id="dropBtn">DROP</button>
+                <button class="touch-btn" id="pauseBtn">PAUSE</button>
+            </div>
+        </div>
+
+        <!-- Level Info -->
+        <div class="level-info">
+            <h3>Progress Level</h3>
+            <div class="level-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <p class="progress-text">
+                    <span id="linesProgress">0</span> / <span id="linesNeeded">10</span> baris
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Tetris Game | Dibuat dengan Canvas API</p>
+        </footer>
+    </div>
+
+    <script src="tetris.js"></script>
+</body>
+</html>
